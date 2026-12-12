@@ -1,8 +1,8 @@
-\# AWS Cloud Engineering Portfolio
+﻿# AWS Cloud Engineering Portfolio
 
 
 
-\## Overview
+## Overview
 
 
 
@@ -22,7 +22,7 @@ engineering and cloud operations capabilities.
 
 
 
-\## Author
+## Author
 
 
 
@@ -30,81 +30,76 @@ Rod Hunsaker
 
 
 
-\### AWS Certifications
+### AWS Certifications
 
 
 
-\- AWS Certified Cloud Practitioner
+- AWS Certified Cloud Practitioner
 
-\- AWS Certified Solutions Architect - Associate
+- AWS Certified Solutions Architect - Associate
 
 
 
-\## Portfolio Projects
+## Portfolio Projects
 
 
 
 | Project | Focus | Status |
-
 |---|---|---|
-
 | 01 - High Availability Infrastructure | Networking, EC2, ALB, Auto Scaling, Terraform | Planned |
-
 | 02 - Monitoring and Auto-Remediation | CloudWatch, EventBridge, Lambda, Automation | Planned |
-
 | 03 - Secure CI/CD Pipeline | GitHub Actions, OIDC, IAM, Terraform | Planned |
-
 | 04 - Cloud Resume Challenge | S3, CloudFront, Route 53, Serverless | Planned |
 
 
 
-\## Engineering Principles
+## Engineering Principles
 
 
 
-\- Infrastructure as Code (IaC)
+- Infrastructure as Code (IaC)
 
-\- Least privilege access
+- Least privilege access
 
-\- Defense in depth
+- Defense in depth
 
-\- High availability and resilience
+- High availability and resilience
 
-\- Cost optimization
+- Cost optimization
 
-\- Monitoring and observability
+- Monitoring and observability
 
-\- Operational automation
+- Operational automation
 
-\- Version control
+- Version control
 
-\- Technical documentation
+- Technical documentation
 
-\- Validation and testing
-
-
-
-\## Development Environment
+- Validation and testing
 
 
 
-\- AWS Region: us-west-2 (Oregon)
-
-\- AWS CLI v2
-
-\- HashiCorp Terraform
-
-\- Git and GitHub
-
-\- Windows PowerShell
-
-\- Temporary AWS credentials
-
-\- Multi-factor authentication (MFA)
+## Development Environment
 
 
 
-\## Security and Cost Governance
+- AWS Region: us-west-2 (Oregon)
+
+- AWS CLI v2
+
+- HashiCorp Terraform
+
+- Git and GitHub
+
+- Windows PowerShell
+
+- Temporary AWS credentials
+
+- Multi-factor authentication (MFA)
+
+
+
+## Security and Cost Governance
 
 
 
@@ -112,23 +107,23 @@ The portfolio environment incorporates:
 
 
 
-\- Dedicated IAM engineering identity
+- Dedicated IAM engineering identity
 
-\- Group-based IAM permissions
+- Group-based IAM permissions
 
-\- Region-restricted infrastructure permissions
+- Region-restricted infrastructure permissions
 
-\- Tag-based resource authorization
+- Tag-based resource authorization
 
-\- Positive and negative permission testing
+- Positive and negative permission testing
 
-\- AWS budget monitoring and alerts
+- AWS budget monitoring and alerts
 
-\- Git exclusion rules for sensitive files
+- Git exclusion rules for sensitive files
 
 
 
-\## Project Documentation
+## Project Documentation
 
 
 
@@ -136,29 +131,29 @@ Each project will include:
 
 
 
-\- Project objectives
+- Project objectives
 
-\- Architecture diagrams
+- Architecture diagrams
 
-\- Infrastructure source code
+- Infrastructure source code
 
-\- Deployment instructions
+- Deployment instructions
 
-\- Security considerations
+- Security considerations
 
-\- Cost considerations
+- Cost considerations
 
-\- Validation and testing
+- Validation and testing
 
-\- Troubleshooting documentation
+- Troubleshooting documentation
 
-\- Resource cleanup instructions
+- Resource cleanup instructions
 
-\- Lessons learned
+- Lessons learned
 
 
 
-\## Portfolio Status
+## Portfolio Status
 
 
 
@@ -167,4 +162,6 @@ Under active development.
 
 
 Started: December 2026
+
+
 

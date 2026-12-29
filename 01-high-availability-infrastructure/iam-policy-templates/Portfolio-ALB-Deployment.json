@@ -1,0 +1,180 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "DiscoverLoadBalancerResources",
+            "Effect": "Allow",
+            "Action": [
+                "elasticloadbalancing:DescribeLoadBalancers",
+                "elasticloadbalancing:DescribeLoadBalancerAttributes",
+                "elasticloadbalancing:DescribeTargetGroups",
+                "elasticloadbalancing:DescribeTargetGroupAttributes",
+                "elasticloadbalancing:DescribeTargetHealth",
+                "elasticloadbalancing:DescribeListeners",
+                "elasticloadbalancing:DescribeListenerAttributes",
+                "elasticloadbalancing:DescribeRules",
+                "elasticloadbalancing:DescribeTags",
+                "elasticloadbalancing:DescribeAccountLimits",
+                "elasticloadbalancing:DescribeCapacityReservation"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2"
+                }
+            }
+        },
+        {
+            "Sid": "CreateELBServiceLinkedRole",
+            "Effect": "Allow",
+            "Action": "iam:CreateServiceLinkedRole",
+            "Resource": "arn:aws:iam::<AWS_ACCOUNT_ID>:role/aws-service-role/elasticloadbalancing.amazonaws.com/AWSServiceRoleForElasticLoadBalancing",
+            "Condition": {
+                "StringEquals": {
+                    "iam:AWSServiceName": "elasticloadbalancing.amazonaws.com"
+                }
+            }
+        },
+        {
+            "Sid": "CreatePortfolioALB",
+            "Effect": "Allow",
+            "Action": "elasticloadbalancing:CreateLoadBalancer",
+            "Resource": "arn:aws:elasticloadbalancing:us-west-2:<AWS_ACCOUNT_ID>:loadbalancer/app/portfolio-ha-alb/*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "aws:RequestTag/Project": "AWS-Portfolio",
+                    "aws:RequestTag/Environment": "Sandbox"
+                },
+                "StringEqualsIfExists": {
+                    "elasticloadbalancing:Scheme": "internet-facing"
+                }
+            }
+        },
+        {
+            "Sid": "CreatePortfolioTargetGroup",
+            "Effect": "Allow",
+            "Action": "elasticloadbalancing:CreateTargetGroup",
+            "Resource": "arn:aws:elasticloadbalancing:us-west-2:<AWS_ACCOUNT_ID>:targetgroup/portfolio-ha-tg/*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "aws:RequestTag/Project": "AWS-Portfolio",
+                    "aws:RequestTag/Environment": "Sandbox"
+                }
+            }
+        },
+                {
+            "Sid": "CreatePortfolioListener",
+            "Effect": "Allow",
+            "Action": "elasticloadbalancing:CreateListener",
+            "Resource": "arn:aws:elasticloadbalancing:us-west-2:<AWS_ACCOUNT_ID>:loadbalancer/app/portfolio-ha-alb/*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "aws:ResourceTag/Project": "AWS-Portfolio",
+                    "aws:ResourceTag/Environment": "Sandbox",
+                    "aws:RequestTag/Project": "AWS-Portfolio",
+                    "aws:RequestTag/Environment": "Sandbox"
+                },
+                "ForAllValues:StringEquals": {
+                    "elasticloadbalancing:ListenerProtocol": [
+                        "HTTP"
+                    ]
+                },
+                "Null": {
+                    "elasticloadbalancing:ListenerProtocol": "false"
+                }
+            }
+        },
+        {
+            "Sid": "TagPortfolioELBResourcesOnCreation",
+            "Effect": "Allow",
+            "Action": "elasticloadbalancing:AddTags",
+            "Resource": [
+                "arn:aws:elasticloadbalancing:us-west-2:<AWS_ACCOUNT_ID>:loadbalancer/app/portfolio-ha-alb/*",
+                "arn:aws:elasticloadbalancing:us-west-2:<AWS_ACCOUNT_ID>:targetgroup/portfolio-ha-tg/*",
+                "arn:aws:elasticloadbalancing:us-west-2:<AWS_ACCOUNT_ID>:listener/app/portfolio-ha-alb/*/*"
+            ],
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "aws:RequestTag/Project": "AWS-Portfolio",
+                    "aws:RequestTag/Environment": "Sandbox",
+                    "elasticloadbalancing:CreateAction": [
+                        "CreateLoadBalancer",
+                        "CreateTargetGroup",
+                        "CreateListener"
+                    ]
+                }
+            }
+        },
+        {
+            "Sid": "ManagePortfolioELBResources",
+            "Effect": "Allow",
+            "Action": [
+                "elasticloadbalancing:ModifyLoadBalancerAttributes",
+                "elasticloadbalancing:ModifyTargetGroup",
+                "elasticloadbalancing:ModifyTargetGroupAttributes",
+                "elasticloadbalancing:ModifyListener",
+                "elasticloadbalancing:ModifyListenerAttributes",
+                "elasticloadbalancing:DeleteListener",
+                "elasticloadbalancing:DeleteTargetGroup",
+                "elasticloadbalancing:DeleteLoadBalancer"
+            ],
+            "Resource": [
+                "arn:aws:elasticloadbalancing:us-west-2:<AWS_ACCOUNT_ID>:loadbalancer/app/portfolio-ha-alb/*",
+                "arn:aws:elasticloadbalancing:us-west-2:<AWS_ACCOUNT_ID>:targetgroup/portfolio-ha-tg/*",
+                "arn:aws:elasticloadbalancing:us-west-2:<AWS_ACCOUNT_ID>:listener/app/portfolio-ha-alb/*/*"
+            ],
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "aws:ResourceTag/Project": "AWS-Portfolio",
+                    "aws:ResourceTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "ManagePortfolioELBNameTags",
+            "Effect": "Allow",
+            "Action": [
+                "elasticloadbalancing:AddTags",
+                "elasticloadbalancing:RemoveTags"
+            ],
+            "Resource": [
+                "arn:aws:elasticloadbalancing:us-west-2:<AWS_ACCOUNT_ID>:loadbalancer/app/portfolio-ha-alb/*",
+                "arn:aws:elasticloadbalancing:us-west-2:<AWS_ACCOUNT_ID>:targetgroup/portfolio-ha-tg/*",
+                "arn:aws:elasticloadbalancing:us-west-2:<AWS_ACCOUNT_ID>:listener/app/portfolio-ha-alb/*/*"
+            ],
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "aws:ResourceTag/Project": "AWS-Portfolio",
+                    "aws:ResourceTag/Environment": "Sandbox"
+                },
+                "ForAllValues:StringEquals": {
+                    "aws:TagKeys": [
+                        "Name"
+                    ]
+                },
+                "Null": {
+                    "aws:TagKeys": "false"
+                }
+            }
+        },
+                {
+            "Sid": "ValidatePortfolioSecurityGroupQuotas",
+            "Effect": "Allow",
+            "Action": "ec2:ValidateSecurityGroupQuotasForInterface",
+            "Resource": "arn:aws:ec2:us-west-2:<AWS_ACCOUNT_ID>:security-group/*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "ec2:ResourceTag/Project": "AWS-Portfolio",
+                    "ec2:ResourceTag/Environment": "Sandbox"
+                }
+            }
+        }
+    ]
+}

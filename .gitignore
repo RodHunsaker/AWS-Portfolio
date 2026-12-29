@@ -49,3 +49,5 @@ desktop.ini
 
 # Log files
 *.log
+# Original account-specific IAM policies
+/01-high-availability-infrastructure/Portfolio-*.json

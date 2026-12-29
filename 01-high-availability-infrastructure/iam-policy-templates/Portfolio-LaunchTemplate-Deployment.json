@@ -1,0 +1,107 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "DiscoverLaunchTemplateResources",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:DescribeLaunchTemplates",
+                "ec2:DescribeLaunchTemplateVersions",
+                "ec2:DescribeImages",
+                "ec2:DescribeInstanceTypes"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2"
+                }
+            }
+        },
+        {
+            "Sid": "ReadAmazonLinuxAMIParameter",
+            "Effect": "Allow",
+            "Action": "ssm:GetParameter",
+            "Resource": "arn:aws:ssm:us-west-2::parameter/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
+        },
+        {
+            "Sid": "CreatePortfolioLaunchTemplate",
+            "Effect": "Allow",
+            "Action": "ec2:CreateLaunchTemplate",
+            "Resource": "arn:aws:ec2:us-west-2:<AWS_ACCOUNT_ID>:launch-template/*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "aws:RequestTag/Project": "AWS-Portfolio",
+                    "aws:RequestTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "TagPortfolioLaunchTemplateOnCreation",
+            "Effect": "Allow",
+            "Action": "ec2:CreateTags",
+            "Resource": "arn:aws:ec2:us-west-2:<AWS_ACCOUNT_ID>:launch-template/*",
+            "Condition":{
+                "StringEquals":{
+                    "ec2:CreateAction": "CreateLaunchTemplate",
+                    "aws:RequestTag/Project":"AWS-Portfolio",
+                    "aws:RequestTag/Environment":"Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "ManagePortfolioLaunchTemplateVersions",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:CreateLaunchTemplateVersion",
+                "ec2:ModifyLaunchTemplate",
+                "ec2:DeleteLaunchTemplateVersions"
+            ],
+            "Resource": "arn:aws:ec2:us-west-2:<AWS_ACCOUNT_ID>:launch-template/*",
+            "Condition":{
+                "StringEquals":{
+                    "aws:RequestedRegion": "us-west-2",
+                    "ec2:ResourceTag/Project": "AWS-Portfolio",
+                    "ec2:ResourceTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "DeletePortfolioLaunchTemplate",
+            "Effect": "Allow",
+            "Action": "ec2:DeleteLaunchTemplate",
+            "Resource":"arn:aws:ec2:us-west-2:<AWS_ACCOUNT_ID>:launch-template/*",
+            "Condition":{
+                "StringEquals":{
+                    "aws:RequestedRegion":"us-west-2",
+                    "ec2:ResourceTag/Project":"AWS-Portfolio",
+                    "ec2:ResourceTag/Environment":"Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "ManagePortfolioLaunchTemplateNameTag",
+            "Effect":"Allow",
+            "Action": [
+                "ec2:CreateTags",
+                "ec2:DeleteTags"
+            ],
+            "Resource":"arn:aws:ec2:us-west-2:<AWS_ACCOUNT_ID>:launch-template/*",
+            "Condition":{
+                "StringEquals":{
+                    "aws:RequestedRegion":"us-west-2",
+                    "ec2:ResourceTag/Project":"AWS-Portfolio",
+                    "ec2:ResourceTag/Environment": "Sandbox"
+                },
+                "ForAllValues:StringEquals": {
+                    "aws:TagKeys": [
+                        "Name"
+                    ]
+                },
+                "Null": {
+                    "aws:TagKeys": "false"
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,132 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "CreatePortfolioEC2Role",
+            "Effect": "Allow",
+            "Action": "iam:CreateRole",
+            "Resource": "arn:aws:iam::<AWS_ACCOUNT_ID>:role/portfolio-ha-ec2-role",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestTag/Project": "AWS-Portfolio",
+                    "aws:RequestTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "TagPortfolioEC2Role",
+            "Effect": "Allow",
+            "Action": "iam:TagRole",
+            "Resource": "arn:aws:iam::<AWS_ACCOUNT_ID>:role/portfolio-ha-ec2-role",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestTag/Project": "AWS-Portfolio",
+                    "aws:RequestTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "DiscoverPortfolioEC2Role",
+            "Effect": "Allow",
+            "Action": [
+                "iam:GetRole",
+                "iam:ListRoleTags",
+                "iam:ListAttachedRolePolicies",
+                "iam:ListRolePolicies",
+                "iam:ListInstanceProfilesForRole"
+            ],
+            "Resource": "arn:aws:iam::<AWS_ACCOUNT_ID>:role/portfolio-ha-ec2-role"
+        },
+        {
+            "Sid": "ManagePortfolioEC2RolePolicyAttachment",
+            "Effect": "Allow",
+            "Action": [
+                "iam:AttachRolePolicy",
+                "iam:DetachRolePolicy"
+            ],
+            "Resource": "arn:aws:iam::<AWS_ACCOUNT_ID>:role/portfolio-ha-ec2-role",
+            "Condition": {
+                "ArnEquals": {
+                    "iam:PolicyARN": "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+                }
+            }
+        },
+        {
+            "Sid": "DeletePortfolioEC2Role",
+            "Effect": "Allow",
+            "Action": "iam:DeleteRole",
+            "Resource": "arn:aws:iam::<AWS_ACCOUNT_ID>:role/portfolio-ha-ec2-role",
+            "Condition": {
+                "StringEquals": {
+                    "aws:ResourceTag/Project": "AWS-Portfolio",
+                    "aws:ResourceTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "CreatePortfolioEC2InstanceProfile",
+            "Effect": "Allow",
+            "Action": "iam:CreateInstanceProfile",
+            "Resource": "arn:aws:iam::<AWS_ACCOUNT_ID>:instance-profile/portfolio-ha-ec2-profile",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestTag/Project": "AWS-Portfolio",
+                    "aws:RequestTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "TagPortfolioEC2InstanceProfile",
+            "Effect": "Allow",
+            "Action": "iam:TagInstanceProfile",
+            "Resource": "arn:aws:iam::<AWS_ACCOUNT_ID>:instance-profile/portfolio-ha-ec2-profile",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestTag/Project": "AWS-Portfolio",
+                    "aws:RequestTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "DiscoverPortfolioEC2InstanceProfile",
+            "Effect": "Allow",
+            "Action": [
+                "iam:GetInstanceProfile",
+                "iam:ListInstanceProfileTags"
+            ],
+            "Resource": "arn:aws:iam::<AWS_ACCOUNT_ID>:instance-profile/portfolio-ha-ec2-profile"
+        },
+        {
+            "Sid": "ManagePortfolioEC2InstanceProfileAssociations",
+            "Effect": "Allow",
+            "Action": [
+                "iam:AddRoleToInstanceProfile",
+                "iam:RemoveRoleFromInstanceProfile"
+            ],
+            "Resource": "arn:aws:iam::<AWS_ACCOUNT_ID>:instance-profile/portfolio-ha-ec2-profile"
+        },
+        {
+            "Sid": "DeletePortfolioEC2InstanceProfile",
+            "Effect": "Allow",
+            "Action": "iam:DeleteInstanceProfile",
+            "Resource": "arn:aws:iam::<AWS_ACCOUNT_ID>:instance-profile/portfolio-ha-ec2-profile",
+            "Condition": {
+                "StringEquals": {
+                    "aws:ResourceTag/Project": "AWS-Portfolio",
+                    "aws:ResourceTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "PassPortfolioEC2Role",
+            "Effect": "Allow",
+            "Action": "iam:PassRole",
+            "Resource": "arn:aws:iam::<AWS_ACCOUNT_ID>:role/portfolio-ha-ec2-role",
+            "Condition": {
+                "StringEquals": {
+                    "iam:PassedToService": "ec2.amazonaws.com"
+                }
+            }
+        }
+    ]
+}

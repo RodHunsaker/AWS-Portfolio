@@ -1,0 +1,20 @@
+{
+	"Version": "2012-10-17",
+	"Statement": [
+		{
+			"Sid": "PortfolioInfrastructureDiscovery",
+			"Effect": "Allow",
+			"Action": [
+				"ec2:Describe*",
+				"elasticloadbalancing:Describe*",
+				"autoscaling:Describe*"
+			],
+			"Resource": "*",
+			"Condition": {
+				"StringEquals": {
+					"aws:RequestedRegion": "us-west-2"
+				}
+			}
+		}
+	]
+}

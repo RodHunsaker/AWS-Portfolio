@@ -1,0 +1,250 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "DiscoverAutoScalingResources",
+            "Effect": "Allow",
+            "Action": [
+                "autoscaling:DescribeAutoScalingGroups",
+                "autoscaling:DescribeAutoScalingInstances",
+                "autoscaling:DescribeScalingActivities",
+                "autoscaling:DescribeLoadBalancerTargetGroups",
+                "autoscaling:DescribeTrafficSources",
+                "autoscaling:DescribePolicies",
+                "autoscaling:DescribeTags",
+                "autoscaling:DescribeAccountLimits",
+                "autoscaling:DescribeInstanceRefreshes",
+                "ec2:DescribeInstances",
+                "ec2:DescribeInstanceStatus",
+                "ec2:DescribeVolumes"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2"
+                }
+            }
+        },
+        {
+            "Sid": "CreateAutoScalingServiceLinkedRole",
+            "Effect": "Allow",
+            "Action": "iam:CreateServiceLinkedRole",
+            "Resource": "arn:aws:iam::<AWS_ACCOUNT_ID>:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling",
+            "Condition": {
+                "StringEquals": {
+                    "iam:AWSServiceName": "autoscaling.amazonaws.com"
+                }
+            }
+        },
+        {
+            "Sid": "CreatePortfolioAutoScalingGroup",
+            "Effect": "Allow",
+            "Action": "autoscaling:CreateAutoScalingGroup",
+            "Resource": "arn:aws:autoscaling:us-west-2:<AWS_ACCOUNT_ID>:autoScalingGroup:*:autoScalingGroupName/portfolio-ha-asg",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "aws:RequestTag/Project": "AWS-Portfolio",
+                    "aws:RequestTag/Environment": "Sandbox"
+                },
+                "Bool": {
+                    "autoscaling:LaunchTemplateVersionSpecified": "true"
+                },
+                "NumericLessThanEquals": {
+                    "autoscaling:MaxSize": "4"
+                }
+            }
+        },
+        {
+            "Sid": "TagPortfolioAutoScalingGroup",
+            "Effect": "Allow",
+            "Action": "autoscaling:CreateOrUpdateTags",
+            "Resource": "arn:aws:autoscaling:us-west-2:<AWS_ACCOUNT_ID>:autoScalingGroup:*:autoScalingGroupName/portfolio-ha-asg",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "aws:RequestTag/Project": "AWS-Portfolio",
+                    "aws:RequestTag/Environment": "Sandbox"
+                },
+                "ForAllValues:StringEquals": {
+                    "aws:TagKeys": [
+                        "Name",
+                        "Project",
+                        "Environment"
+                    ]
+                }
+            }
+        },
+        {
+            "Sid": "UpdatePortfolioAutoScalingGroup",
+            "Effect": "Allow",
+            "Action": "autoscaling:UpdateAutoScalingGroup",
+            "Resource": "arn:aws:autoscaling:us-west-2:<AWS_ACCOUNT_ID>:autoScalingGroup:*:autoScalingGroupName/portfolio-ha-asg",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "aws:ResourceTag/Project": "AWS-Portfolio",
+                    "aws:ResourceTag/Environment": "Sandbox"
+                },
+                "NumericLessThanEqualsIfExists": {
+                    "autoscaling:MaxSize": "4"
+                },
+                "BoolIfExists": {
+                    "autoscaling:LaunchTemplateVersionSpecified": "true"
+                }
+            }
+        },
+        {
+            "Sid": "ManagePortfolioAutoScalingGroup",
+            "Effect": "Allow",
+            "Action": [
+                "autoscaling:DeleteAutoScalingGroup",
+                "autoscaling:SetDesiredCapacity",
+                "autoscaling:TerminateInstanceInAutoScalingGroup"
+            ],
+            "Resource": "arn:aws:autoscaling:us-west-2:<AWS_ACCOUNT_ID>:autoScalingGroup:*:autoScalingGroupName/portfolio-ha-asg",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "aws:ResourceTag/Project": "AWS-Portfolio",
+                    "aws:ResourceTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "ManagePortfolioAutoScalingNameTag",
+            "Effect": "Allow",
+            "Action": [
+                "autoscaling:CreateOrUpdateTags",
+                "autoscaling:DeleteTags"
+            ],
+            "Resource": "arn:aws:autoscaling:us-west-2:<AWS_ACCOUNT_ID>:autoScalingGroup:*:autoScalingGroupName/portfolio-ha-asg",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "aws:ResourceTag/Project": "AWS-Portfolio",
+                    "aws:ResourceTag/Environment": "Sandbox"
+                },
+                "ForAllValues:StringEquals": {
+                    "aws:TagKeys": [
+                        "Name"
+                    ]
+                },
+                "Null": {
+                    "aws:TagKeys": "false"
+                }
+            }
+        },
+        {
+            "Sid": "UsePortfolioLaunchTemplateResources",
+            "Effect": "Allow",
+            "Action": "ec2:RunInstances",
+            "Resource": [
+                "arn:aws:ec2:us-west-2::image/<AMI_ID>",
+                "arn:aws:ec2:us-west-2:<AWS_ACCOUNT_ID>:launch-template/<LAUNCH_TEMPLATE_ID>",
+                "arn:aws:ec2:us-west-2:<AWS_ACCOUNT_ID>:subnet/<PRIVATE_SUBNET_1_ID>",
+                "arn:aws:ec2:us-west-2:<AWS_ACCOUNT_ID>:subnet/<PRIVATE_SUBNET_2_ID>",
+                "arn:aws:ec2:us-west-2:<AWS_ACCOUNT_ID>:security-group/<EC2_SECURITY_GROUP_ID>"
+            ],
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2"
+                },
+                "ArnEquals": {
+                    "ec2:LaunchTemplate": "arn:aws:ec2:us-west-2:<AWS_ACCOUNT_ID>:launch-template/<LAUNCH_TEMPLATE_ID>"
+                }
+            }
+        },
+        {
+            "Sid": "LaunchPortfolioEC2Instances",
+            "Effect": "Allow",
+            "Action": "ec2:RunInstances",
+            "Resource": "arn:aws:ec2:us-west-2:<AWS_ACCOUNT_ID>:instance/*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "ec2:InstanceType": "t3.micro",
+                    "ec2:MetadataHttpTokens": "required",
+                    "aws:RequestTag/Project": "AWS-Portfolio",
+                    "aws:RequestTag/Environment": "Sandbox"
+                },
+                "ArnEquals": {
+                    "ec2:LaunchTemplate": "arn:aws:ec2:us-west-2:<AWS_ACCOUNT_ID>:launch-template/<LAUNCH_TEMPLATE_ID>"
+                }
+            }
+        },
+        {
+            "Sid": "CreatePortfolioEC2Volumes",
+            "Effect": "Allow",
+            "Action": "ec2:RunInstances",
+            "Resource": "arn:aws:ec2:us-west-2:<AWS_ACCOUNT_ID>:volume/*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "ec2:VolumeType": "gp3",
+                    "aws:RequestTag/Project": "AWS-Portfolio",
+                    "aws:RequestTag/Environment": "Sandbox"
+                },
+                "Bool": {
+                    "ec2:Encrypted": "true"
+                },
+                "NumericLessThanEquals": {
+                    "ec2:VolumeSize": "8"
+                },
+                "ArnEquals": {
+                    "ec2:LaunchTemplate": "arn:aws:ec2:us-west-2:<AWS_ACCOUNT_ID>:launch-template/<LAUNCH_TEMPLATE_ID>"
+                }
+            }
+        },
+        {
+            "Sid": "CreatePortfolioNetworkInterfaces",
+            "Effect": "Allow",
+            "Action": "ec2:RunInstances",
+            "Resource": "arn:aws:ec2:us-west-2:<AWS_ACCOUNT_ID>:network-interface/*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2"
+                },
+                "Bool": {
+                    "ec2:AssociatePublicIpAddress": "false"
+                },
+                "ArnEquals": {
+                    "ec2:LaunchTemplate": "arn:aws:ec2:us-west-2:<AWS_ACCOUNT_ID>:launch-template/<LAUNCH_TEMPLATE_ID>"
+                }
+            }
+        },
+        {
+            "Sid": "TagPortfolioEC2ResourcesOnCreation",
+            "Effect": "Allow",
+            "Action": "ec2:CreateTags",
+            "Resource": [
+                "arn:aws:ec2:us-west-2:<AWS_ACCOUNT_ID>:instance/*",
+                "arn:aws:ec2:us-west-2:<AWS_ACCOUNT_ID>:volume/*"
+            ],
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "ec2:CreateAction": "RunInstances",
+                    "aws:RequestTag/Project": "AWS-Portfolio",
+                    "aws:RequestTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "ManagePortfolioScalingPolicy",
+            "Effect":"Allow",
+            "Action": [
+                "autoscaling:PutScalingPolicy",
+                "autoscaling:DeletePolicy"
+            ],
+            "Resource": "arn:aws:autoscaling:us-west-2:<AWS_ACCOUNT_ID>:autoScalingGroup:*:autoScalingGroupName/portfolio-ha-asg",
+            "Condition":{
+                "StringEquals":{
+                    "aws:RequestedRegion":"us-west-2",
+                    "aws:ResourceTag/Project":"AWS-Portfolio",
+                    "aws:ResourceTag/Environment":"Sandbox"
+                }
+            }
+        }
+    ]
+}

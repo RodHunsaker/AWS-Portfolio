@@ -1,0 +1,95 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "CreateRouteTableInPortfolioVPC",
+            "Effect": "Allow",
+            "Action": "ec2:CreateRouteTable",
+            "Resource": "arn:aws:ec2:us-west-2:*:vpc/*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "ec2:ResourceTag/Project": "AWS-Portfolio",
+                    "ec2:ResourceTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "CreatePortfolioRouteTable",
+            "Effect": "Allow",
+            "Action": "ec2:CreateRouteTable",
+            "Resource": "arn:aws:ec2:us-west-2:*:route-table/*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "aws:RequestTag/Project": "AWS-Portfolio",
+                    "aws:RequestTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "TagPortfolioRouteTableOnCreation",
+            "Effect": "Allow",
+            "Action": "ec2:CreateTags",
+            "Resource": "arn:aws:ec2:us-west-2:*:route-table/*",
+            "Condition": {
+                "StringEquals": {
+                    "ec2:CreateAction": "CreateRouteTable",
+                    "aws:RequestTag/Project": "AWS-Portfolio",
+                    "aws:RequestTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "ManagePortfolioRouteTables",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:CreateRoute",
+                "ec2:ReplaceRoute",
+                "ec2:DeleteRoute",
+                "ec2:DeleteRouteTable"
+            ],
+            "Resource": "arn:aws:ec2:us-west-2:*:route-table/*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "ec2:ResourceTag/Project": "AWS-Portfolio",
+                    "ec2:ResourceTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "ManagePortfolioRouteTableAssociations",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:AssociateRouteTable",
+                "ec2:DisassociateRouteTable",
+                "ec2:ReplaceRouteTableAssociation"
+            ],
+            "Resource": "arn:aws:ec2:us-west-2:*:route-table/*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "ec2:ResourceTag/Project": "AWS-Portfolio",
+                    "ec2:ResourceTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "AssociateRouteTablesWithPortfolioSubnets",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:AssociateRouteTable",
+                "ec2:DisassociateRouteTable"
+            ],
+            "Resource": "arn:aws:ec2:us-west-2:*:subnet/*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "ec2:ResourceTag/Project": "AWS-Portfolio",
+                    "ec2:ResourceTag/Environment": "Sandbox"
+                }
+            }
+        }
+    ]
+}

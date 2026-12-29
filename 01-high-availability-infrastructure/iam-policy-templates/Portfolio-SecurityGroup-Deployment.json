@@ -1,0 +1,153 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "CreateSecurityGroupInPortfolioVPC",
+            "Effect": "Allow",
+            "Action": "ec2:CreateSecurityGroup",
+            "Resource": "arn:aws:ec2:us-west-2:*:vpc/*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "ec2:ResourceTag/Project": "AWS-Portfolio",
+                    "ec2:ResourceTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "CreatePortfolioSecurityGroup",
+            "Effect": "Allow",
+            "Action": "ec2:CreateSecurityGroup",
+            "Resource": "arn:aws:ec2:us-west-2:*:security-group/*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "aws:RequestTag/Project": "AWS-Portfolio",
+                    "aws:RequestTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "TagPortfolioSecurityGroupOnCreation",
+            "Effect": "Allow",
+            "Action": "ec2:CreateTags",
+            "Resource": "arn:aws:ec2:us-west-2:*:security-group/*",
+            "Condition": {
+                "StringEquals": {
+                    "ec2:CreateAction": "CreateSecurityGroup",
+                    "aws:RequestTag/Project": "AWS-Portfolio",
+                    "aws:RequestTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "ManagePortfolioSecurityGroupRules",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:AuthorizeSecurityGroupEgress",
+                "ec2:RevokeSecurityGroupIngress",
+                "ec2:RevokeSecurityGroupEgress"
+            ],
+            "Resource": "arn:aws:ec2:us-west-2:*:security-group/*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "ec2:ResourceTag/Project": "AWS-Portfolio",
+                    "ec2:ResourceTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "DeletePortfolioSecurityGroup",
+            "Effect": "Allow",
+            "Action": "ec2:DeleteSecurityGroup",
+            "Resource": "arn:aws:ec2:us-west-2:*:security-group/*",
+            "Condition": {
+                "StringEquals":{
+                    "aws:RequestedRegion": "us-west-2",
+                    "ec2:ResourceTag/Project": "AWS-Portfolio",
+                    "ec2:ResourceTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "DiscoverPortfolioSecurityGroups",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSecurityGroupRules"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2"
+                }
+            }
+        },
+        {
+            "Sid": "CreatePortfolioSecurityGroupRules",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:AuthorizeSecurityGroupEgress"
+            ],
+            "Resource": "arn:aws:ec2:us-west-2:*:security-group-rule/*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "aws:RequestTag/Project": "AWS-Portfolio",
+                    "aws:RequestTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "TagPortfolioSecurityGroupRulesOnCreation",
+            "Effect": "Allow",
+            "Action": "ec2:CreateTags",
+            "Resource": "arn:aws:ec2:us-west-2:*:security-group-rule/*",
+            "Condition": {
+                "StringEquals": {
+                    "ec2:CreateAction": [
+                        "AuthorizeSecurityGroupIngress",
+                        "AuthorizeSecurityGroupEgress"
+                    ],
+                    "aws:RequestTag/Project": "AWS-Portfolio",
+                    "aws:RequestTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "ModifyPortfolioSecurityGroupRules",
+            "Effect": "Allow",
+            "Action": "ec2:ModifySecurityGroupRules",
+            "Resource": [
+                "arn:aws:ec2:us-west-2:*:security-group/*",
+                "arn:aws:ec2:us-west-2:*:security-group-rule/*"
+            ],
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "ec2:ResourceTag/Project": "AWS-Portfolio",
+                    "ec2:ResourceTag/Environment": "Sandbox"
+                }
+            }
+        },
+        {
+            "Sid": "RevokePortfolioSecurityGroupRules",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:RevokeSecurityGroupIngress",
+                "ec2:RevokeSecurityGroupEgress"
+            ],
+            "Resource": "arn:aws:ec2:us-west-2:*:security-group-rule/*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2",
+                    "ec2:ResourceTag/Project": "AWS-Portfolio",
+                    "ec2:ResourceTag/Environment": "Sandbox"
+                }
+            }
+        }
+    ]
+}

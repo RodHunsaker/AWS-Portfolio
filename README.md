@@ -46,7 +46,7 @@ Rod Hunsaker
 
 | Project | Focus | Status |
 |---|---|---|
-| 01 - High Availability Infrastructure | Networking, EC2, ALB, Auto Scaling, Terraform | Planned |
+| [01 - High Availability Infrastructure](./01-high-availability-infrastructure/) | Networking, EC2, ALB, Auto Scaling, Terraform | Build complete |
 | 02 - Monitoring and Auto-Remediation | CloudWatch, EventBridge, Lambda, Automation | Planned |
 | 03 - Secure CI/CD Pipeline | GitHub Actions, OIDC, IAM, Terraform | Planned |
 | 04 - Cloud Resume Challenge | S3, CloudFront, Route 53, Serverless | Planned |
